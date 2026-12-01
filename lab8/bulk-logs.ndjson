@@ -1,0 +1,60 @@
+{"index":{"_id":"log-001"}}
+{"timestamp":"2026-12-01T10:05:06Z","level":"INFO","service":"web-client","message":"Client opened the sign-in form","trace_id":"e5e42fe94518ded55fe60b7746913efa"}
+{"index":{"_id":"log-002"}}
+{"timestamp":"2026-12-01T10:05:09Z","level":"INFO","service":"api-gateway","message":"POST /api/v1/auth/code accepted","trace_id":"e5e42fe94518ded55fe60b7746913efa"}
+{"index":{"_id":"log-003"}}
+{"timestamp":"2026-12-01T10:05:12Z","level":"INFO","service":"notifier","message":"Sign-in code sent to SMS provider","trace_id":"e5e42fe94518ded55fe60b7746913efa"}
+{"index":{"_id":"log-004"}}
+{"timestamp":"2026-12-01T10:06:01Z","level":"INFO","service":"api-gateway","message":"GET /api/v1/services search request received","trace_id":"e741e26ad60b761afad270ebab9e7ac0"}
+{"index":{"_id":"log-005"}}
+{"timestamp":"2026-12-01T10:06:04Z","level":"INFO","service":"products","message":"Loaded service profiles for search results","trace_id":"e741e26ad60b761afad270ebab9e7ac0"}
+{"index":{"_id":"log-006"}}
+{"timestamp":"2026-12-01T10:06:07Z","level":"INFO","service":"search","message":"Returned 12 matching car services in Moscow","trace_id":"e741e26ad60b761afad270ebab9e7ac0"}
+{"index":{"_id":"log-007"}}
+{"timestamp":"2026-12-01T10:06:56Z","level":"INFO","service":"web-client","message":"Client submitted a vehicle maintenance request","trace_id":"f1b059c842a431d136f2bb8dea96c704"}
+{"index":{"_id":"log-008"}}
+{"timestamp":"2026-12-01T10:06:59Z","level":"INFO","service":"api-gateway","message":"POST /api/v1/requests routed to Products","trace_id":"f1b059c842a431d136f2bb8dea96c704"}
+{"index":{"_id":"log-009"}}
+{"timestamp":"2026-12-01T10:07:02Z","level":"INFO","service":"products","message":"Created maintenance request for brake inspection","trace_id":"f1b059c842a431d136f2bb8dea96c704"}
+{"index":{"_id":"log-010"}}
+{"timestamp":"2026-12-01T10:07:51Z","level":"INFO","service":"api-gateway","message":"WebSocket connection accepted","trace_id":"47f65b09fdbc498f572189cee569d2e2"}
+{"index":{"_id":"log-011"}}
+{"timestamp":"2026-12-01T10:07:54Z","level":"INFO","service":"chats","message":"New message received in repair request chat","trace_id":"47f65b09fdbc498f572189cee569d2e2"}
+{"index":{"_id":"log-012"}}
+{"timestamp":"2026-12-01T10:07:57Z","level":"INFO","service":"notifier","message":"Push notification queued for service representative","trace_id":"47f65b09fdbc498f572189cee569d2e2"}
+{"index":{"_id":"log-013"}}
+{"timestamp":"2026-12-01T10:08:46Z","level":"INFO","service":"media","message":"Created presigned upload URL for vehicle photo","trace_id":"3eee1253c1422ad099e2a2025a69cb6a"}
+{"index":{"_id":"log-014"}}
+{"timestamp":"2026-12-01T10:08:49Z","level":"INFO","service":"minio","message":"Vehicle photo uploaded to private bucket","trace_id":"3eee1253c1422ad099e2a2025a69cb6a"}
+{"index":{"_id":"log-015"}}
+{"timestamp":"2026-12-01T10:08:52Z","level":"INFO","service":"products","message":"Attached uploaded photo to vehicle profile","trace_id":"3eee1253c1422ad099e2a2025a69cb6a"}
+{"index":{"_id":"log-016"}}
+{"timestamp":"2026-12-01T10:09:41Z","level":"INFO","service":"api-gateway","message":"POST /api/v1/auth/code accepted","trace_id":"73822c3d1394f7960881fdca5a8eda6d"}
+{"index":{"_id":"log-017"}}
+{"timestamp":"2026-12-01T10:09:44Z","level":"ERROR","service":"notifier","message":"SMS provider request timed out","trace_id":"73822c3d1394f7960881fdca5a8eda6d"}
+{"index":{"_id":"log-018"}}
+{"timestamp":"2026-12-01T10:09:47Z","level":"WARN","service":"api-gateway","message":"Sign-in code request returned 503 after provider timeout","trace_id":"73822c3d1394f7960881fdca5a8eda6d"}
+{"index":{"_id":"log-019"}}
+{"timestamp":"2026-12-01T10:10:36Z","level":"INFO","service":"products","message":"Loading service details and reviews","trace_id":"7ef662c6a42f2ea045d7074cfd1f121e"}
+{"index":{"_id":"log-020"}}
+{"timestamp":"2026-12-01T10:10:39Z","level":"WARN","service":"postgresql","message":"Service profile query exceeded slow-query threshold","trace_id":"7ef662c6a42f2ea045d7074cfd1f121e"}
+{"index":{"_id":"log-021"}}
+{"timestamp":"2026-12-01T10:10:42Z","level":"WARN","service":"products","message":"Service details response was delayed by database query","trace_id":"7ef662c6a42f2ea045d7074cfd1f121e"}
+{"index":{"_id":"log-022"}}
+{"timestamp":"2026-12-01T10:11:31Z","level":"INFO","service":"api-gateway","message":"Sign-in request received","trace_id":"44b28f5861186b9f07de60566145e59c"}
+{"index":{"_id":"log-023"}}
+{"timestamp":"2026-12-01T10:11:34Z","level":"WARN","service":"redis","message":"Rate limit exceeded for sign-in attempts","trace_id":"44b28f5861186b9f07de60566145e59c"}
+{"index":{"_id":"log-024"}}
+{"timestamp":"2026-12-01T10:11:37Z","level":"WARN","service":"api-gateway","message":"Sign-in request rejected with status 429","trace_id":"44b28f5861186b9f07de60566145e59c"}
+{"index":{"_id":"log-025"}}
+{"timestamp":"2026-12-01T10:12:26Z","level":"INFO","service":"products","message":"Published repair request status change event","trace_id":"380d376cefab2e49b7fc49e40c999f74"}
+{"index":{"_id":"log-026"}}
+{"timestamp":"2026-12-01T10:12:29Z","level":"WARN","service":"rabbitmq","message":"Notification event redelivered after consumer timeout","trace_id":"380d376cefab2e49b7fc49e40c999f74"}
+{"index":{"_id":"log-027"}}
+{"timestamp":"2026-12-01T10:12:32Z","level":"ERROR","service":"notifier","message":"Push notification delivery failed after retry","trace_id":"380d376cefab2e49b7fc49e40c999f74"}
+{"index":{"_id":"log-028"}}
+{"timestamp":"2026-12-01T10:13:21Z","level":"INFO","service":"backoffice","message":"Operator opened moderation queue","trace_id":"2d0041a78eb34f1fe2af2d50d4febd26"}
+{"index":{"_id":"log-029"}}
+{"timestamp":"2026-12-01T10:13:24Z","level":"WARN","service":"admin","message":"Operator attempted a restricted moderation action","trace_id":"2d0041a78eb34f1fe2af2d50d4febd26"}
+{"index":{"_id":"log-030"}}
+{"timestamp":"2026-12-01T10:13:27Z","level":"ERROR","service":"admin","message":"Moderation action denied: missing permission","trace_id":"2d0041a78eb34f1fe2af2d50d4febd26"}
