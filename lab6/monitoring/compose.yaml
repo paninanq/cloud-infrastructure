@@ -1,0 +1,120 @@
+name: lab6-monitoring
+
+x-pg-exporter: &pg-exporter
+  image: prometheuscommunity/postgres-exporter:v0.21.1
+  environment: &pg-environment
+    PG_EXPORTER_EXTEND_QUERY_PATH: /etc/postgres_exporter/queries.yaml
+  volumes:
+    - ./postgres-queries.yaml:/etc/postgres_exporter/queries.yaml:ro
+  networks: [monitoring, postgres-database]
+  restart: unless-stopped
+
+x-mongo-exporter: &mongo-exporter
+  image: percona/mongodb_exporter:0.55.0
+  command: ["--collector.replicasetstatus", "--compatible-mode"]
+  networks: [monitoring, mongo-database]
+  restart: unless-stopped
+
+services:
+  pg-primary-exporter:
+    <<: *pg-exporter
+    environment:
+      <<: *pg-environment
+      DATA_SOURCE_NAME: postgresql://lab_admin:lab_admin_password@primary:5432/repair_requests?sslmode=disable&connect_timeout=3
+
+  pg-standby-exporter:
+    <<: *pg-exporter
+    environment:
+      <<: *pg-environment
+      DATA_SOURCE_NAME: postgresql://lab_admin:lab_admin_password@standby:5432/repair_requests?sslmode=disable&connect_timeout=3
+
+  mongo1-exporter:
+    <<: *mongo-exporter
+    environment:
+      MONGODB_URI: mongodb://mongo1:27017/admin?directConnection=true&connectTimeoutMS=2000&serverSelectionTimeoutMS=2000
+
+  mongo2-exporter:
+    <<: *mongo-exporter
+    environment:
+      MONGODB_URI: mongodb://mongo2:27017/admin?directConnection=true&connectTimeoutMS=2000&serverSelectionTimeoutMS=2000
+
+  mongo3-exporter:
+    <<: *mongo-exporter
+    environment:
+      MONGODB_URI: mongodb://mongo3:27017/admin?directConnection=true&connectTimeoutMS=2000&serverSelectionTimeoutMS=2000
+
+  volume-exporter:
+    image: prom/node-exporter:v1.13.1
+    user: "0:0"
+    command:
+      - --collector.disable-defaults
+      - --collector.filesystem
+      - --collector.filesystem.mount-points-include=^/volumes/.*
+    volumes:
+      - pg-primary-data:/volumes/postgresql/primary:ro
+      - pg-standby-data:/volumes/postgresql/standby:ro
+      - mongo1-data:/volumes/mongodb/mongo1:ro
+      - mongo2-data:/volumes/mongodb/mongo2:ro
+      - mongo3-data:/volumes/mongodb/mongo3:ro
+    networks: [monitoring]
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.15.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+    ports:
+      - "127.0.0.1:9096:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./recording-rules.yml:/etc/prometheus/recording-rules.yml:ro
+      - prometheus-data:/prometheus
+    networks: [monitoring]
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:13.2.3
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: lab6-admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/provisioning/dashboards/replication.json
+    ports:
+      - "127.0.0.1:3006:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana-data:/var/lib/grafana
+    networks: [monitoring]
+    restart: unless-stopped
+
+volumes:
+  prometheus-data:
+  grafana-data:
+  pg-primary-data:
+    external: true
+    name: lab6-postgresql_primary-rejoined-data
+  pg-standby-data:
+    external: true
+    name: lab6-postgresql_standby-data
+  mongo1-data:
+    external: true
+    name: lab6-mongodb_mongo1-data
+  mongo2-data:
+    external: true
+    name: lab6-mongodb_mongo2-data
+  mongo3-data:
+    external: true
+    name: lab6-mongodb_mongo3-data
+
+networks:
+  monitoring:
+  postgres-database:
+    external: true
+    name: lab6-postgresql_database
+  mongo-database:
+    external: true
+    name: lab6-mongodb_database

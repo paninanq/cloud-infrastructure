@@ -1,0 +1,149 @@
+{
+  "url": "http://127.0.0.1:8006",
+  "load_count": 1000,
+  "probe_count": 20,
+  "stale_reads": 0,
+  "elapsed_seconds": 0.601,
+  "probes": [
+    {
+      "id": "13",
+      "visible": true,
+      "pagination_excluded": false,
+      "read_node": "standby:5432 (172.18.0.3/32)",
+      "read_completed_after_ack_ms": 15.86
+    },
+    {
+      "id": "61",
+      "visible": true,
+      "pagination_excluded": false,
+      "read_node": "standby:5432 (172.18.0.3/32)",
+      "read_completed_after_ack_ms": 13.58
+    },
+    {
+      "id": "104",
+      "visible": true,
+      "pagination_excluded": false,
+      "read_node": "standby:5432 (172.18.0.3/32)",
+      "read_completed_after_ack_ms": 12.48
+    },
+    {
+      "id": "155",
+      "visible": true,
+      "pagination_excluded": false,
+      "read_node": "standby:5432 (172.18.0.3/32)",
+      "read_completed_after_ack_ms": 11.27
+    },
+    {
+      "id": "208",
+      "visible": true,
+      "pagination_excluded": false,
+      "read_node": "standby:5432 (172.18.0.3/32)",
+      "read_completed_after_ack_ms": 9.97
+    },
+    {
+      "id": "256",
+      "visible": true,
+      "pagination_excluded": false,
+      "read_node": "standby:5432 (172.18.0.3/32)",
+      "read_completed_after_ack_ms": 9.76
+    },
+    {
+      "id": "306",
+      "visible": true,
+      "pagination_excluded": false,
+      "read_node": "standby:5432 (172.18.0.3/32)",
+      "read_completed_after_ack_ms": 12.18
+    },
+    {
+      "id": "349",
+      "visible": true,
+      "pagination_excluded": false,
+      "read_node": "standby:5432 (172.18.0.3/32)",
+      "read_completed_after_ack_ms": 13.98
+    },
+    {
+      "id": "390",
+      "visible": true,
+      "pagination_excluded": false,
+      "read_node": "standby:5432 (172.18.0.3/32)",
+      "read_completed_after_ack_ms": 12.05
+    },
+    {
+      "id": "423",
+      "visible": true,
+      "pagination_excluded": false,
+      "read_node": "standby:5432 (172.18.0.3/32)",
+      "read_completed_after_ack_ms": 14.82
+    },
+    {
+      "id": "455",
+      "visible": true,
+      "pagination_excluded": false,
+      "read_node": "standby:5432 (172.18.0.3/32)",
+      "read_completed_after_ack_ms": 13.23
+    },
+    {
+      "id": "494",
+      "visible": true,
+      "pagination_excluded": false,
+      "read_node": "standby:5432 (172.18.0.3/32)",
+      "read_completed_after_ack_ms": 10.03
+    },
+    {
+      "id": "538",
+      "visible": true,
+      "pagination_excluded": false,
+      "read_node": "standby:5432 (172.18.0.3/32)",
+      "read_completed_after_ack_ms": 15.22
+    },
+    {
+      "id": "580",
+      "visible": true,
+      "pagination_excluded": false,
+      "read_node": "standby:5432 (172.18.0.3/32)",
+      "read_completed_after_ack_ms": 12.66
+    },
+    {
+      "id": "625",
+      "visible": true,
+      "pagination_excluded": false,
+      "read_node": "standby:5432 (172.18.0.3/32)",
+      "read_completed_after_ack_ms": 10.62
+    },
+    {
+      "id": "673",
+      "visible": true,
+      "pagination_excluded": false,
+      "read_node": "standby:5432 (172.18.0.3/32)",
+      "read_completed_after_ack_ms": 11.77
+    },
+    {
+      "id": "712",
+      "visible": true,
+      "pagination_excluded": false,
+      "read_node": "standby:5432 (172.18.0.3/32)",
+      "read_completed_after_ack_ms": 15.13
+    },
+    {
+      "id": "751",
+      "visible": true,
+      "pagination_excluded": false,
+      "read_node": "standby:5432 (172.18.0.3/32)",
+      "read_completed_after_ack_ms": 14.04
+    },
+    {
+      "id": "785",
+      "visible": true,
+      "pagination_excluded": false,
+      "read_node": "standby:5432 (172.18.0.3/32)",
+      "read_completed_after_ack_ms": 10.52
+    },
+    {
+      "id": "826",
+      "visible": true,
+      "pagination_excluded": false,
+      "read_node": "standby:5432 (172.18.0.3/32)",
+      "read_completed_after_ack_ms": 14.86
+    }
+  ]
+}

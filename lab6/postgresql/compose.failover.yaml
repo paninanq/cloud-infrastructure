@@ -1,0 +1,17 @@
+# Применяется ПОСЛЕ ручного pg_promote() на standby.
+services:
+  app:
+    environment:
+      PRIMARY_DSN: postgresql://lab_admin:lab_admin_password@standby:5432/repair_requests
+      REPLICA_DSN: postgresql://lab_admin:lab_admin_password@standby:5432/repair_requests
+    depends_on: !override
+      standby:
+        condition: service_healthy
+
+  standby:
+    # После повышения бывший standby не зависит от старого primary.
+    depends_on: !reset {}
+
+  primary:
+    # Обычный up С ЭТИМ дополнением не запускает старый primary.
+    profiles: [retired-primary]

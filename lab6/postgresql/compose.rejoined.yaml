@@ -1,0 +1,50 @@
+# После failover: standby — primary, primary — заново созданная standby.
+# Использовать вместе с compose.yaml, БЕЗ compose.failover.yaml.
+services:
+  app:
+    environment:
+      PRIMARY_DSN: postgresql://lab_admin:lab_admin_password@standby:5432/repair_requests
+      REPLICA_DSN: postgresql://lab_admin:lab_admin_password@primary:5432/repair_requests
+
+  standby:
+    depends_on: !reset {}
+
+  primary:
+    profiles: !reset []
+    entrypoint: ["/bin/bash", "/usr/local/bin/start-standby.sh"]
+    environment: !override
+      PGDATA: /var/lib/postgresql/data
+      REPLICATION_PASSWORD: lab_replication_password
+      UPSTREAM_HOST: standby
+      REPLICATION_SLOT: rejoined_primary_slot
+      REPLICA_NAME: primary_rejoined
+    volumes: !override
+      - primary-rejoined-data:/var/lib/postgresql/data
+      - ./postgresql.conf:/etc/postgresql/postgresql.conf:ro
+      - ./pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+      - ./start-standby.sh:/usr/local/bin/start-standby.sh:ro
+    depends_on: !override
+      standby:
+        condition: service_healthy
+      rejoined-slot-init:
+        condition: service_completed_successfully
+
+  rejoined-slot-init:
+    image: postgres:17-bookworm
+    environment:
+      PGHOST: standby
+      PGUSER: lab_admin
+      PGPASSWORD: lab_admin_password
+      PGDATABASE: repair_requests
+      PGCONNECT_TIMEOUT: "3"
+    command: ["psql", "-v", "ON_ERROR_STOP=1", "-f", "/scripts/init-rejoined-slot.sql"]
+    volumes:
+      - ./init-rejoined-slot.sql:/scripts/init-rejoined-slot.sql:ro
+    depends_on:
+      standby:
+        condition: service_healthy
+    networks: [database]
+    restart: "no"
+
+volumes:
+  primary-rejoined-data:

@@ -1,0 +1,95 @@
+{
+  "included": [
+    {
+      "source": "Снимок экрана — 2026-12-03 в 19.33.47.png",
+      "path": "images/11-postgresql-service-student.png",
+      "sha256": "6ea57b904ce79a25b52100a4e9ca1d8c38bd4331e2ab91d14693d34d2548d501"
+    },
+    {
+      "source": "Снимок экрана — 2026-12-03 в 19.34.25.png",
+      "path": "images/12-postgresql-lag-stale.png",
+      "sha256": "5c2b39314bdb8c6f09cc14dd91ea01c07f34b5d1a1f9131b064d03db36545b06"
+    },
+    {
+      "source": "Снимок экрана — 2026-12-03 в 19.34.55.png",
+      "path": "images/13-postgresql-lag-status.png",
+      "sha256": "a426177556359d83849c5731062734fd006ff8e6ac0f44c89ca9f52fcc57cbd1"
+    },
+    {
+      "source": "Снимок экрана — 2026-12-03 в 19.35.16.png",
+      "path": "images/14-postgresql-lag-resume.png",
+      "sha256": "2dd606dc48b8d8c0e7e58824ca9f8ac0916fd6e3ba32659e971c7ef129bcc7ef"
+    },
+    {
+      "source": "Снимок экрана — 2026-12-03 в 19.35.27.png",
+      "path": "images/15-postgresql-lag-caught-up.png",
+      "sha256": "a6c5281653e905eb0ef6521fea630a83dbb744588c24194820e9a11d9cf5f1aa"
+    },
+    {
+      "source": "Снимок экрана — 2026-12-03 в 19.53.54.png",
+      "path": "images/16-mongodb-lag-stale.png",
+      "sha256": "671f8e6dc9f8eb95eb3ec086a1e97833457c5880a0abc5e774f1418d4c644f76"
+    },
+    {
+      "source": "Снимок экрана — 2026-12-03 в 19.54.10.png",
+      "path": "images/17-mongodb-lag-status.png",
+      "sha256": "0966d887fe1415addabc516648893b7f560a473c1892f090e53c3fbba8f3b582"
+    },
+    {
+      "source": "Снимок экрана — 2026-12-03 в 19.54.30.png",
+      "path": "images/18-mongodb-lag-caught-up.png",
+      "sha256": "f14fc858db18b4b2e1cd4c59d899d56b2f3404218025453c1745d0a03e711718"
+    },
+    {
+      "source": "Снимок экрана — 2026-12-03 в 20.28.05.png",
+      "path": "images/19-postgresql-primary-stopped.png",
+      "sha256": "83481f959df881b876a5848ff38cffb1d8d8765c93c0acd4d4639bac0513cb42"
+    },
+    {
+      "source": "Снимок экрана — 2026-12-03 в 20.28.48.png",
+      "path": "images/03-postgresql-primary-down.png",
+      "sha256": "687ae752c149895794834ffc2b089f728ec2e699da5be8b51469679ec5d572dd"
+    },
+    {
+      "source": "Снимок экрана — 2026-12-03 в 22.26.24.png",
+      "path": "images/20-postgresql-promote.png",
+      "sha256": "a108fd65a98dc4cb15d9ed2322472b57117e829bfaff0042f77d489bc6371e5d"
+    },
+    {
+      "source": "Снимок экрана — 2026-12-03 в 22.47.19.png",
+      "path": "images/05-mongodb-after-failover.png",
+      "sha256": "7eefeeb0af9a93ddd93359c8cdc5bb4bab619463d08e71b9b9263ca68479e0bc"
+    },
+    {
+      "source": "Снимок экрана — 2026-12-03 в 22.47.42.png",
+      "path": "images/21-mongodb-election.png",
+      "sha256": "d6d7adcb46fcee9533fd53247255e4a8776517ef2b8a697e0098143256a7b3da"
+    },
+    {
+      "source": "Снимок экрана — 2026-12-03 в 23.50.58.png",
+      "path": "images/22-monitoring-before-mongodb-rejoin.png",
+      "sha256": "8ec74ebbe1169dfcef14f1ab371800228cab99cf59e197c902d1e8fdbe30d6bf"
+    },
+    {
+      "source": "Снимок экрана — 2026-12-03 в 23.51.04.png",
+      "path": "images/23-monitoring-before-mongodb-rejoin-disk.png",
+      "sha256": "bc18dc9ce3dfdb2fa7c4c78ed67c28714000f28a622f93daaa1e498bd7e1e478"
+    },
+    {
+      "source": "Снимок экрана — 2026-12-03 в 23.53.52.png",
+      "path": "images/24-monitoring-restored.png",
+      "sha256": "c9f4539527598c18eb0e8044aa7d8efb479e01455db71a84608d01c1d20490da"
+    },
+    {
+      "source": "Снимок экрана — 2026-12-03 в 23.53.55.png",
+      "path": "images/25-monitoring-restored-details.png",
+      "sha256": "4c62a09af1c3298851828346eedcf0cabaa2d3629b4d6f7f53e46e74aac26ea3"
+    }
+  ],
+  "excluded": [
+    {
+      "source_time": "23.08.08",
+      "reason": "Дашборд заявок monitoring.pochini.online не относится к стенду репликации лабораторной 6."
+    }
+  ]
+}

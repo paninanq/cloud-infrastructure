@@ -1,0 +1,76 @@
+name: lab6-mongodb
+
+x-mongo: &mongo
+  image: mongo:8.0
+  command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--oplogSize", "128"]
+  healthcheck:
+    test: ["CMD", "mongosh", "--quiet", "--eval", "quit(db.adminCommand({ping: 1}).ok === 1 ? 0 : 1)"]
+    interval: 5s
+    timeout: 5s
+    retries: 30
+    start_period: 10s
+  networks: [database]
+
+services:
+  app:
+    build:
+      context: ../service
+    environment:
+      DB_BACKEND: mongodb
+      MONGO_DATABASE: repair_requests
+      MONGO_PRIMARY_URI: ${MONGO_PRIMARY_URI:-mongodb://mongo1:27017,mongo2:27017,mongo3:27017/repair_requests?replicaSet=rs0}
+      MONGO_REPLICA_URI: ${MONGO_REPLICA_URI:-mongodb://mongo1:27017,mongo2:27017,mongo3:27017/repair_requests?replicaSet=rs0}
+    ports:
+      - "127.0.0.1:8007:8080"
+    depends_on:
+      replica-init:
+        condition: service_completed_successfully
+    networks: [database, frontend]
+
+  mongo1:
+    <<: *mongo
+    volumes:
+      - mongo1-data:/data/db
+      - mongo1-config:/data/configdb
+      - ./verify-replication.js:/scripts/verify-replication.js:ro
+
+  mongo2:
+    <<: *mongo
+    volumes:
+      - mongo2-data:/data/db
+      - mongo2-config:/data/configdb
+
+  mongo3:
+    <<: *mongo
+    volumes:
+      - mongo3-data:/data/db
+      - mongo3-config:/data/configdb
+
+  replica-init:
+    image: mongo:8.0
+    entrypoint: ["mongosh"]
+    command: ["mongodb://mongo1:27017/admin?directConnection=true", "--quiet", "/scripts/init-replica-set.js"]
+    volumes:
+      - ./init-replica-set.js:/scripts/init-replica-set.js:ro
+    depends_on:
+      mongo1:
+        condition: service_healthy
+      mongo2:
+        condition: service_healthy
+      mongo3:
+        condition: service_healthy
+    networks: [database]
+    restart: "no"
+
+volumes:
+  mongo1-data:
+  mongo1-config:
+  mongo2-data:
+  mongo2-config:
+  mongo3-data:
+  mongo3-config:
+
+networks:
+  frontend:
+  database:
+    internal: true

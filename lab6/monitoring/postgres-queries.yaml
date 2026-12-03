@@ -1,0 +1,32 @@
+lab6_pg_status:
+  query: |
+    SELECT pg_is_in_recovery()::int AS in_recovery,
+           (SELECT count(*) FROM pg_stat_replication) AS connected_replicas,
+           (SELECT count(*) FROM pg_stat_activity WHERE backend_type = 'client backend') AS connections
+  metrics:
+    - in_recovery:
+        usage: GAUGE
+        description: "1 for standby, 0 for primary"
+    - connected_replicas:
+        usage: GAUGE
+        description: "Number of connected WAL receivers"
+    - connections:
+        usage: GAUGE
+        description: "Number of client connections"
+
+lab6_pg_replication:
+  query: |
+    SELECT application_name,
+           CASE WHEN pg_current_wal_lsn() = replay_lsn THEN 0
+                ELSE EXTRACT(EPOCH FROM replay_lag) END AS replay_lag_seconds
+    FROM pg_stat_replication
+    WHERE NOT pg_is_in_recovery()
+      AND replay_lsn IS NOT NULL
+      AND (pg_current_wal_lsn() = replay_lsn OR replay_lag IS NOT NULL)
+  metrics:
+    - application_name:
+        usage: LABEL
+        description: "Name of the receiving standby"
+    - replay_lag_seconds:
+        usage: GAUGE
+        description: "Recent WAL replay delay; missing if unknown, no row if no standby"

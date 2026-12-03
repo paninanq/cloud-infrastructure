@@ -1,0 +1,6 @@
+# Только для управляемого опыта: hidden-реплика исключена из discovery,
+# поэтому на время эксперимента читаем mongo3 напрямую.
+services:
+  app:
+    environment:
+      MONGO_REPLICA_URI: mongodb://mongo3:27017/repair_requests?directConnection=true

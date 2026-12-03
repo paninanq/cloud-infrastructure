@@ -1,0 +1,145 @@
+{
+  "topology": [
+    {
+      "name": "mongo1:27017",
+      "state": "SECONDARY",
+      "health": 1
+    },
+    {
+      "name": "mongo2:27017",
+      "state": "PRIMARY",
+      "health": 1
+    },
+    {
+      "name": "mongo3:27017",
+      "state": "SECONDARY",
+      "health": 1
+    }
+  ],
+  "verified_record_id": "6b119e4e34bf42e8f5922256",
+  "http_read_source": {
+    "node": "mongo3:27017",
+    "role": "SECONDARY"
+  },
+  "verified_on_both_secondaries": true,
+  "metrics": {
+    "node_availability": [
+      {
+        "metric": {
+          "__name__": "lab6:node_up",
+          "database": "mongodb",
+          "node": "mongo2"
+        },
+        "value": [
+          1796316813.619,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "lab6:node_up",
+          "database": "postgresql",
+          "node": "primary"
+        },
+        "value": [
+          1796316813.619,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "lab6:node_up",
+          "database": "mongodb",
+          "node": "mongo1"
+        },
+        "value": [
+          1796316813.619,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "lab6:node_up",
+          "database": "mongodb",
+          "node": "mongo3"
+        },
+        "value": [
+          1796316813.619,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "lab6:node_up",
+          "database": "postgresql",
+          "node": "standby"
+        },
+        "value": [
+          1796316813.619,
+          "1"
+        ]
+      }
+    ],
+    "mongo_roles": [
+      {
+        "metric": {
+          "__name__": "lab6:mongodb_state",
+          "database": "mongodb",
+          "node": "mongo2"
+        },
+        "value": [
+          1796316813.621,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "lab6:mongodb_state",
+          "database": "mongodb",
+          "node": "mongo3"
+        },
+        "value": [
+          1796316813.621,
+          "2"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "lab6:mongodb_state",
+          "database": "mongodb",
+          "node": "mongo1"
+        },
+        "value": [
+          1796316813.621,
+          "2"
+        ]
+      }
+    ],
+    "mongo_lag_seconds": [
+      {
+        "metric": {
+          "__name__": "lab6:mongodb_replication_lag_seconds",
+          "database": "mongodb",
+          "node": "mongo3"
+        },
+        "value": [
+          1796316813.622,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "lab6:mongodb_replication_lag_seconds",
+          "database": "mongodb",
+          "node": "mongo1"
+        },
+        "value": [
+          1796316813.622,
+          "0"
+        ]
+      }
+    ]
+  },
+  "data_volume": "lab6-mongodb_mongo1-data",
+  "config_volume": "lab6-mongodb_mongo1-config"
+}

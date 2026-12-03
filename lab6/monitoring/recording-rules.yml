@@ -1,0 +1,21 @@
+groups:
+  - name: lab6_normalized_metrics
+    rules:
+      - record: lab6:node_up
+        expr: min by (database, node) ({__name__=~"up|pg_up|mongodb_up", job=~"postgresql|mongodb"})
+      - record: lab6:disk_used_percent
+        expr: 100 * (1 - node_filesystem_avail_bytes{job="volumes"} / node_filesystem_size_bytes{job="volumes"})
+      - record: lab6:mongodb_state
+        expr: max by (database, node) (mongodb_myState)
+      - record: lab6:mongodb_primary_applied_seconds
+        expr: max by (database) (mongodb_optimes_lastAppliedWallTime and on (database, node) (mongodb_myState == 1)) / 1000
+      - record: lab6:mongodb_replication_lag_seconds
+        expr: |
+          max by (database, node) (
+            clamp_min(
+              -(mongodb_optimes_lastAppliedWallTime / 1000)
+                + on (database) group_left lab6:mongodb_primary_applied_seconds,
+              0
+            )
+            and on (database, node) (mongodb_myState == 2)
+          )

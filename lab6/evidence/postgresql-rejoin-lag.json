@@ -1,0 +1,90 @@
+{
+  "lag_samples": [
+    [
+      {
+        "metric": {
+          "__name__": "lab6_pg_replication_replay_lag_seconds",
+          "application_name": "primary_rejoined",
+          "database": "postgresql",
+          "instance": "pg-standby-exporter:9187",
+          "job": "postgresql",
+          "node": "standby",
+          "server": "standby:5432"
+        },
+        "value": [
+          1796316297.516,
+          "0"
+        ]
+      }
+    ],
+    [
+      {
+        "metric": {
+          "__name__": "lab6_pg_replication_replay_lag_seconds",
+          "application_name": "primary_rejoined",
+          "database": "postgresql",
+          "instance": "pg-standby-exporter:9187",
+          "job": "postgresql",
+          "node": "standby",
+          "server": "standby:5432"
+        },
+        "value": [
+          1796316299.525,
+          "0"
+        ]
+      }
+    ],
+    [
+      {
+        "metric": {
+          "__name__": "lab6_pg_replication_replay_lag_seconds",
+          "application_name": "primary_rejoined",
+          "database": "postgresql",
+          "instance": "pg-standby-exporter:9187",
+          "job": "postgresql",
+          "node": "standby",
+          "server": "standby:5432"
+        },
+        "value": [
+          1796316301.53,
+          "2.15121"
+        ]
+      }
+    ]
+  ],
+  "written": {
+    "confirmed": 1,
+    "elapsed_ms": 11.8,
+    "last_record": {
+      "car_model": "Kia Rio",
+      "created_at": "2026-12-03T16:44:57.504145+00:00",
+      "id": "2059",
+      "issue": "Проверка метрики lag после rejoin"
+    },
+    "source": {
+      "node": "standby:5432 (172.18.0.3/32)",
+      "role": "PRIMARY"
+    }
+  },
+  "absent_during_pause": true,
+  "visible_after_resume": true,
+  "lag_after_resume": [
+    {
+      "metric": {
+        "__name__": "lab6_pg_replication_replay_lag_seconds",
+        "application_name": "primary_rejoined",
+        "database": "postgresql",
+        "instance": "pg-standby-exporter:9187",
+        "job": "postgresql",
+        "node": "standby",
+        "server": "standby:5432"
+      },
+      "value": [
+        1796316307.93,
+        "0"
+      ]
+    }
+  ],
+  "old_volume": "lab6-postgresql_primary-data",
+  "replica_volume": "lab6-postgresql_primary-rejoined-data"
+}

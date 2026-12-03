@@ -1,0 +1,71 @@
+name: lab6-postgresql
+
+services:
+  app:
+    build:
+      context: ../service
+    environment:
+      DB_BACKEND: postgresql
+      PRIMARY_DSN: ${PRIMARY_DSN:-postgresql://lab_admin:lab_admin_password@primary:5432/repair_requests}
+      REPLICA_DSN: ${REPLICA_DSN:-postgresql://lab_admin:lab_admin_password@standby:5432/repair_requests}
+    ports:
+      - "127.0.0.1:8006:8080"
+    depends_on:
+      primary:
+        condition: service_healthy
+      standby:
+        condition: service_healthy
+    networks: [database, frontend]
+
+  primary:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_USER: lab_admin
+      POSTGRES_PASSWORD: lab_admin_password
+      POSTGRES_DB: repair_requests
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf"]
+    volumes:
+      - primary-data:/var/lib/postgresql/data
+      - ./postgresql.conf:/etc/postgresql/postgresql.conf:ro
+      - ./pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+      - ./init-primary.sql:/docker-entrypoint-initdb.d/01-primary.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "lab_admin", "-d", "repair_requests"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+    networks: [database]
+
+  standby:
+    image: postgres:17-bookworm
+    environment:
+      PGDATA: /var/lib/postgresql/data
+      REPLICATION_PASSWORD: lab_replication_password
+    entrypoint: ["/bin/bash", "/usr/local/bin/start-standby.sh"]
+    command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf"]
+    volumes:
+      - standby-data:/var/lib/postgresql/data
+      - ./postgresql.conf:/etc/postgresql/postgresql.conf:ro
+      - ./pg_hba.conf:/etc/postgresql/pg_hba.conf:ro
+      - ./start-standby.sh:/usr/local/bin/start-standby.sh:ro
+    depends_on:
+      primary:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "lab_admin", "-d", "repair_requests"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+      start_period: 20s
+    networks: [database]
+
+volumes:
+  primary-data:
+  standby-data:
+
+networks:
+  frontend:
+  database:
+    internal: true

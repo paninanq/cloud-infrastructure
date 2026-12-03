@@ -1,0 +1,8 @@
+{
+  "old_primary": "mongo1:27017",
+  "new_primary": "mongo2:27017",
+  "stop_command_started_at_utc": "2026-12-03T15:46:53.448210+00:00",
+  "new_primary_observed_at_utc": "2026-12-03T15:46:57.950818+00:00",
+  "seconds_from_stop_command_start": 4.502,
+  "measurement": "Includes graceful container shutdown and observer polling overhead"
+}

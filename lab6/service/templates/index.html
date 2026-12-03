@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Почини.Онлайн · {{ backend }}</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172d40; background: #f0f4f7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1120px; margin: auto; padding: 32px 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 24px; }
+    h1 { font-size: 28px; margin: 0 0 6px; }
+    h2 { font-size: 19px; margin-top: 0; }
+    p { line-height: 1.5; }
+    .muted { color: #526676; font-size: 14px; }
+    .badge { background: #d7ecff; padding: 9px 14px; border-radius: 20px; font-weight: 650; }
+    .routes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    section { padding: 22px; background: white; border: 1px solid #d5e0e8; border-radius: 12px; margin-bottom: 18px; }
+    label { display: block; font-size: 14px; margin-bottom: 6px; }
+    .fields { display: grid; grid-template-columns: 1fr 2fr; gap: 14px; }
+    input { width: 100%; padding: 11px; border: 1px solid #aebfcd; border-radius: 6px; font: inherit; }
+    button { padding: 11px 16px; border: 0; border-radius: 7px; background: #1468ac; color: white; cursor: pointer; font: inherit; }
+    button:disabled { opacity: .55; cursor: wait; }
+    .secondary { background: #e4edf5; color: #174868; }
+    .actions { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-top: 16px; }
+    .count { width: 140px; }
+    .result { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; padding-top: 12px; font-size: 14px; }
+    .error { color: #a12121; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { padding: 12px 9px; border-bottom: 1px solid #e4ebf0; text-align: left; vertical-align: top; }
+    th { color: #526676; }
+    td:first-child { font-family: ui-monospace, monospace; font-size: 12px; }
+    .list-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+    @media (max-width: 700px) { .routes, .fields { grid-template-columns: 1fr; } header { align-items: start; } h1 { font-size: 23px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Почини.Онлайн</h1><div class="muted">Лаба 6 · заявки на ремонт · разделение чтения и записи</div></div>
+    <span class="badge">{{ backend }}</span>
+  </header>
+  <div class="routes">
+    <section><h2>Запись → primary</h2><p class="muted">{{ write_policy }}</p><div id="write-source">Узел будет показан после записи.</div></section>
+    <section><h2 id="read-heading">Чтение → реплика</h2><p class="muted">{{ read_policy }}</p><div id="read-source">Узел будет показан после чтения.</div></section>
+  </div>
+  <section>
+    <h2>Создать заявку на ремонт</h2>
+    <div class="fields">
+      <div><label for="car">Автомобиль</label><input id="car" maxlength="100" placeholder="Lada Vesta"></div>
+      <div><label for="issue">Неисправность</label><input id="issue" maxlength="500" placeholder="Стук в передней подвеске"></div>
+    </div>
+    <p class="muted">Пустые поля заполним случайными данными.</p>
+    <div class="actions">
+      <button id="create" type="button">Создать запись</button>
+      <div class="count"><label for="count">Записей в пакете</label><input id="count" type="number" min="1" max="10000" value="1000"></div>
+      <button id="load" type="button" class="secondary">Налить нагрузку</button>
+    </div>
+    <div id="write-result" class="result" role="status" aria-live="polite">Записей из этой вкладки пока не создавали.</div>
+    <p class="muted">Каждая заявка записывается отдельно. Во время нагрузки можно обновлять список.</p>
+  </section>
+  <section>
+    <div class="list-heading"><h2 id="list-title">Записи с реплики</h2><button id="refresh" type="button" class="secondary">Обновить список</button></div>
+    <p class="muted">Последние 100 заявок. Список обновляется по кнопке; успешная запись сама его не меняет.</p>
+    <div id="read-result" class="result" role="status" aria-live="polite"></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>ID</th><th>Автомобиль</th><th>Неисправность</th><th>Создано</th></tr></thead>
+      <tbody id="records"></tbody>
+    </table></div>
+  </section>
+</main>
+<script>
+  const element = id => document.getElementById(id);
+  let lastWrittenId = null;
+  let records = [];
+
+  function show(id, text, failed = false) {
+    element(id).textContent = text;
+    element(id).classList.toggle('error', failed);
+  }
+
+  function sourceText(source) {
+    return `${source.role} · ${source.node}`;
+  }
+
+  async function write(isLoad) {
+    const count = element('count');
+    if (isLoad && !count.reportValidity()) return;
+    element('create').disabled = true;
+    element('load').disabled = true;
+    show('write-result', isLoad ? 'Записываем пакет… Обновляй список во время нагрузки.' : 'Записываем заявку…');
+    try {
+      const payload = {car_model: element('car').value, issue: element('issue').value};
+      if (isLoad) payload.count = Number(count.value);
+      const response = await fetch(isLoad ? '/api/load' : '/api/requests', {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)
+      });
+      const data = await response.json();
+      if (data.last_record) lastWrittenId = data.last_record.id;
+      if (!response.ok) {
+        show('write-result', `${data.error}\nПодтверждено записей: ${data.confirmed ?? 0}.` +
+          (data.last_record ? ` Последний подтверждённый ID: ${data.last_record.id}` : ''), true);
+        show('write-source', 'Последняя операция записи завершилась ошибкой.', true);
+        return;
+      }
+      show('write-source', sourceText(data.source));
+      show('write-result', `Подтверждено записей: ${data.confirmed}. Последний ID: ${lastWrittenId}. Время: ${data.elapsed_ms} мс.\nОбнови список, чтобы проверить появление записи на узле чтения.`);
+    } catch (error) {
+      show('write-source', 'Результат операции записи неизвестен.', true);
+      show('write-result', `Ошибка связи: ${error.message}. Запись могла успеть выполниться.`, true);
+    } finally {
+      element('create').disabled = false;
+      element('load').disabled = false;
+    }
+  }
+
+  async function refresh() {
+    element('refresh').disabled = true;
+    show('read-result', 'Читаем записи…');
+    try {
+      const response = await fetch('/api/requests', {cache: 'no-store'});
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error);
+      records = data.records;
+      const tbody = element('records');
+      tbody.replaceChildren();
+      for (const record of records) {
+        const row = document.createElement('tr');
+        for (const value of [record.id, record.car_model, record.issue, new Date(record.created_at).toLocaleString('ru-RU')]) {
+          const cell = document.createElement('td');
+          cell.textContent = value;
+          row.append(cell);
+        }
+        tbody.append(row);
+      }
+      show('read-source', sourceText(data.source));
+      const readFromPrimary = data.source.role === 'PRIMARY';
+      element('read-heading').textContent = readFromPrimary ? 'Чтение → primary' : 'Чтение → реплика';
+      element('list-title').textContent = readFromPrimary ? 'Записи с primary' : 'Записи с реплики';
+      const check = lastWrittenId === null ? '' : records.some(r => r.id === lastWrittenId)
+        ? ` Последний записанный ID ${lastWrittenId} есть в списке.`
+        : ` Последнего записанного ID ${lastWrittenId} нет среди показанных записей.`;
+      show('read-result', `Обновлено: ${new Date().toLocaleTimeString('ru-RU')}. Показано: ${records.length}. Запрос: ${data.elapsed_ms} мс.${check}`);
+    } catch (error) {
+      show('read-source', 'Последнее чтение завершилось ошибкой.', true);
+      show('read-result', `${error.message} Показанный ниже список остался от предыдущего успешного чтения.`, true);
+    } finally {
+      element('refresh').disabled = false;
+    }
+  }
+
+  element('create').addEventListener('click', () => write(false));
+  element('load').addEventListener('click', () => write(true));
+  element('refresh').addEventListener('click', refresh);
+  refresh();
+</script>
+</body>
+</html>

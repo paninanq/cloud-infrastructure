@@ -1,0 +1,243 @@
+{
+  "checked_at_utc": "2026-12-03 17:05:00 UTC",
+  "mode": "read_only",
+  "pg_standby_settings": {"in_recovery":true,"transaction_read_only":"on","replay_paused":false},
+  "mongo_topology": {"members":[{"name":"mongo1:27017","state":"SECONDARY","health":1},{"name":"mongo2:27017","state":"PRIMARY","health":1},{"name":"mongo3:27017","state":"SECONDARY","health":1}],"config":[{"host":"mongo1:27017","delay":{"high":0,"low":0,"unsigned":false},"hidden":false,"priority":1},{"host":"mongo2:27017","delay":{"high":0,"low":0,"unsigned":false},"hidden":false,"priority":1},{"host":"mongo3:27017","delay":{"high":0,"low":0,"unsigned":false},"hidden":false,"priority":1}]},
+  "metrics": {
+    "availability": [
+      {
+        "labels": {
+          "__name__": "lab6:node_up",
+          "database": "mongodb",
+          "node": "mongo2"
+        },
+        "value": "1"
+      },
+      {
+        "labels": {
+          "__name__": "lab6:node_up",
+          "database": "postgresql",
+          "node": "primary"
+        },
+        "value": "1"
+      },
+      {
+        "labels": {
+          "__name__": "lab6:node_up",
+          "database": "mongodb",
+          "node": "mongo1"
+        },
+        "value": "1"
+      },
+      {
+        "labels": {
+          "__name__": "lab6:node_up",
+          "database": "mongodb",
+          "node": "mongo3"
+        },
+        "value": "1"
+      },
+      {
+        "labels": {
+          "__name__": "lab6:node_up",
+          "database": "postgresql",
+          "node": "standby"
+        },
+        "value": "1"
+      }
+    ],
+    "pg_roles": [
+      {
+        "labels": {
+          "__name__": "lab6_pg_status_in_recovery",
+          "database": "postgresql",
+          "instance": "pg-standby-exporter:9187",
+          "job": "postgresql",
+          "node": "standby",
+          "server": "standby:5432"
+        },
+        "value": "0"
+      },
+      {
+        "labels": {
+          "__name__": "lab6_pg_status_in_recovery",
+          "database": "postgresql",
+          "instance": "pg-primary-exporter:9187",
+          "job": "postgresql",
+          "node": "primary",
+          "server": "primary:5432"
+        },
+        "value": "1"
+      }
+    ],
+    "pg_connected_replicas": [
+      {
+        "labels": {
+          "__name__": "lab6_pg_status_connected_replicas",
+          "database": "postgresql",
+          "instance": "pg-standby-exporter:9187",
+          "job": "postgresql",
+          "node": "standby",
+          "server": "standby:5432"
+        },
+        "value": "1"
+      },
+      {
+        "labels": {
+          "__name__": "lab6_pg_status_connected_replicas",
+          "database": "postgresql",
+          "instance": "pg-primary-exporter:9187",
+          "job": "postgresql",
+          "node": "primary",
+          "server": "primary:5432"
+        },
+        "value": "0"
+      }
+    ],
+    "pg_lag_seconds": [
+      {
+        "labels": {
+          "__name__": "lab6_pg_replication_replay_lag_seconds",
+          "application_name": "primary_rejoined",
+          "database": "postgresql",
+          "instance": "pg-standby-exporter:9187",
+          "job": "postgresql",
+          "node": "standby",
+          "server": "standby:5432"
+        },
+        "value": "0"
+      }
+    ],
+    "mongo_roles": [
+      {
+        "labels": {
+          "__name__": "lab6:mongodb_state",
+          "database": "mongodb",
+          "node": "mongo2"
+        },
+        "value": "1"
+      },
+      {
+        "labels": {
+          "__name__": "lab6:mongodb_state",
+          "database": "mongodb",
+          "node": "mongo3"
+        },
+        "value": "2"
+      },
+      {
+        "labels": {
+          "__name__": "lab6:mongodb_state",
+          "database": "mongodb",
+          "node": "mongo1"
+        },
+        "value": "2"
+      }
+    ],
+    "mongo_lag_seconds": [
+      {
+        "labels": {
+          "__name__": "lab6:mongodb_replication_lag_seconds",
+          "database": "mongodb",
+          "node": "mongo3"
+        },
+        "value": "0"
+      },
+      {
+        "labels": {
+          "__name__": "lab6:mongodb_replication_lag_seconds",
+          "database": "mongodb",
+          "node": "mongo1"
+        },
+        "value": "0"
+      }
+    ],
+    "disk_used_percent": [
+      {
+        "labels": {
+          "__name__": "lab6:disk_used_percent",
+          "database": "mongodb",
+          "device": "/dev/vda1",
+          "fstype": "ext4",
+          "instance": "volume-exporter:9100",
+          "job": "volumes",
+          "mountpoint": "/volumes/mongodb/mongo1",
+          "node": "mongo1"
+        },
+        "value": "17.362119149230004"
+      },
+      {
+        "labels": {
+          "__name__": "lab6:disk_used_percent",
+          "database": "mongodb",
+          "device": "/dev/vda1",
+          "fstype": "ext4",
+          "instance": "volume-exporter:9100",
+          "job": "volumes",
+          "mountpoint": "/volumes/mongodb/mongo2",
+          "node": "mongo2"
+        },
+        "value": "17.362119149230004"
+      },
+      {
+        "labels": {
+          "__name__": "lab6:disk_used_percent",
+          "database": "mongodb",
+          "device": "/dev/vda1",
+          "fstype": "ext4",
+          "instance": "volume-exporter:9100",
+          "job": "volumes",
+          "mountpoint": "/volumes/mongodb/mongo3",
+          "node": "mongo3"
+        },
+        "value": "17.362119149230004"
+      },
+      {
+        "labels": {
+          "__name__": "lab6:disk_used_percent",
+          "database": "postgresql",
+          "device": "/dev/vda1",
+          "fstype": "ext4",
+          "instance": "volume-exporter:9100",
+          "job": "volumes",
+          "mountpoint": "/volumes/postgresql/primary",
+          "node": "primary"
+        },
+        "value": "17.362119149230004"
+      },
+      {
+        "labels": {
+          "__name__": "lab6:disk_used_percent",
+          "database": "postgresql",
+          "device": "/dev/vda1",
+          "fstype": "ext4",
+          "instance": "volume-exporter:9100",
+          "job": "volumes",
+          "mountpoint": "/volumes/postgresql/standby",
+          "node": "standby"
+        },
+        "value": "17.362119149230004"
+      }
+    ]
+  },
+  "postgresql": {
+    "http_status": 200,
+    "cache_control": "no-store",
+    "source": {
+      "node": "primary:5432 (172.18.0.6/32)",
+      "role": "STANDBY"
+    },
+    "shown": 100,
+    "latest_id": "2059"
+  },
+  "mongodb": {
+    "http_status": 200,
+    "cache_control": "no-store",
+    "source": {
+      "node": "mongo3:27017",
+      "role": "SECONDARY"
+    },
+    "shown": 100,
+    "latest_id": "6b119e4e34bf42e8f5922256"
+  }
+}

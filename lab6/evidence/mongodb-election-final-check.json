@@ -1,0 +1,126 @@
+{
+  "checked_at_utc": "2026-12-03 17:21:43 UTC",
+  "app_container": {
+    "started_at_utc": "2026-12-03T12:54:42.237774634Z",
+    "restart_count": 0,
+    "health": "healthy"
+  },
+  "postgresql": {
+    "status": 200,
+    "source": {
+      "node": "primary:5432 (172.18.0.6/32)",
+      "role": "STANDBY"
+    },
+    "shown": 100,
+    "latest_id": "2059"
+  },
+  "mongodb": {
+    "status": 200,
+    "source": {
+      "node": "mongo3:27017",
+      "role": "SECONDARY"
+    },
+    "shown": 100,
+    "latest_id": "6b11a461aac09bc43759450f"
+  },
+  "availability": [
+    {
+      "labels": {
+        "__name__": "lab6:node_up",
+        "database": "mongodb",
+        "node": "mongo2"
+      },
+      "value": "1"
+    },
+    {
+      "labels": {
+        "__name__": "lab6:node_up",
+        "database": "postgresql",
+        "node": "primary"
+      },
+      "value": "1"
+    },
+    {
+      "labels": {
+        "__name__": "lab6:node_up",
+        "database": "mongodb",
+        "node": "mongo1"
+      },
+      "value": "1"
+    },
+    {
+      "labels": {
+        "__name__": "lab6:node_up",
+        "database": "mongodb",
+        "node": "mongo3"
+      },
+      "value": "1"
+    },
+    {
+      "labels": {
+        "__name__": "lab6:node_up",
+        "database": "postgresql",
+        "node": "standby"
+      },
+      "value": "1"
+    }
+  ],
+  "mongo_roles": [
+    {
+      "labels": {
+        "__name__": "lab6:mongodb_state",
+        "database": "mongodb",
+        "node": "mongo2"
+      },
+      "value": "2"
+    },
+    {
+      "labels": {
+        "__name__": "lab6:mongodb_state",
+        "database": "mongodb",
+        "node": "mongo3"
+      },
+      "value": "2"
+    },
+    {
+      "labels": {
+        "__name__": "lab6:mongodb_state",
+        "database": "mongodb",
+        "node": "mongo1"
+      },
+      "value": "1"
+    }
+  ],
+  "mongo_lag_seconds": [
+    {
+      "labels": {
+        "__name__": "lab6:mongodb_replication_lag_seconds",
+        "database": "mongodb",
+        "node": "mongo3"
+      },
+      "value": "0"
+    },
+    {
+      "labels": {
+        "__name__": "lab6:mongodb_replication_lag_seconds",
+        "database": "mongodb",
+        "node": "mongo2"
+      },
+      "value": "0"
+    }
+  ],
+  "pg_lag_seconds": [
+    {
+      "labels": {
+        "__name__": "lab6_pg_replication_replay_lag_seconds",
+        "application_name": "primary_rejoined",
+        "database": "postgresql",
+        "instance": "pg-standby-exporter:9187",
+        "job": "postgresql",
+        "node": "standby",
+        "server": "standby:5432"
+      },
+      "value": "0"
+    }
+  ]
+}

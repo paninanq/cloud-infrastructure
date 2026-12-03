@@ -1,0 +1,259 @@
+{
+  "http_write": {
+    "confirmed": 1,
+    "elapsed_ms": 27.7,
+    "last_record": {
+      "car_model": "Lada Vesta",
+      "created_at": "2026-12-03T16:44:06.278184+00:00",
+      "id": "2058",
+      "issue": "Проверка после восстановления standby"
+    },
+    "source": {
+      "node": "standby:5432 (172.18.0.3/32)",
+      "role": "PRIMARY"
+    }
+  },
+  "http_read_source": {
+    "node": "primary:5432 (172.18.0.6/32)",
+    "role": "STANDBY"
+  },
+  "record_visible_on_replica": true,
+  "metrics": {
+    "node_availability": [
+      {
+        "metric": {
+          "__name__": "lab6:node_up",
+          "database": "mongodb",
+          "node": "mongo2"
+        },
+        "value": [
+          1796316246.29,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "lab6:node_up",
+          "database": "postgresql",
+          "node": "primary"
+        },
+        "value": [
+          1796316246.29,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "lab6:node_up",
+          "database": "mongodb",
+          "node": "mongo1"
+        },
+        "value": [
+          1796316246.29,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "lab6:node_up",
+          "database": "mongodb",
+          "node": "mongo3"
+        },
+        "value": [
+          1796316246.29,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "lab6:node_up",
+          "database": "postgresql",
+          "node": "standby"
+        },
+        "value": [
+          1796316246.29,
+          "1"
+        ]
+      }
+    ],
+    "postgres_role": [
+      {
+        "metric": {
+          "__name__": "lab6_pg_status_in_recovery",
+          "database": "postgresql",
+          "instance": "pg-standby-exporter:9187",
+          "job": "postgresql",
+          "node": "standby",
+          "server": "standby:5432"
+        },
+        "value": [
+          1796316246.291,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "lab6_pg_status_in_recovery",
+          "database": "postgresql",
+          "instance": "pg-primary-exporter:9187",
+          "job": "postgresql",
+          "node": "primary",
+          "server": "primary:5432"
+        },
+        "value": [
+          1796316246.291,
+          "1"
+        ]
+      }
+    ],
+    "postgres_connected_replicas": [
+      {
+        "metric": {
+          "__name__": "lab6_pg_status_connected_replicas",
+          "database": "postgresql",
+          "instance": "pg-standby-exporter:9187",
+          "job": "postgresql",
+          "node": "standby",
+          "server": "standby:5432"
+        },
+        "value": [
+          1796316246.291,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "lab6_pg_status_connected_replicas",
+          "database": "postgresql",
+          "instance": "pg-primary-exporter:9187",
+          "job": "postgresql",
+          "node": "primary",
+          "server": "primary:5432"
+        },
+        "value": [
+          1796316246.291,
+          "0"
+        ]
+      }
+    ],
+    "postgres_lag_seconds": [
+      {
+        "metric": {
+          "__name__": "lab6_pg_replication_replay_lag_seconds",
+          "application_name": "primary_rejoined",
+          "database": "postgresql",
+          "instance": "pg-standby-exporter:9187",
+          "job": "postgresql",
+          "node": "standby",
+          "server": "standby:5432"
+        },
+        "value": [
+          1796316246.292,
+          "0"
+        ]
+      }
+    ],
+    "postgres_wal_gap_bytes": [
+      {
+        "metric": {
+          "__name__": "pg_stat_replication_pg_wal_lsn_diff",
+          "application_name": "primary_rejoined",
+          "client_addr": "172.18.0.6/32",
+          "database": "postgresql",
+          "instance": "pg-standby-exporter:9187",
+          "job": "postgresql",
+          "node": "standby",
+          "pid": "44651",
+          "slot_name": "rejoined_primary_slot",
+          "state": "streaming"
+        },
+        "value": [
+          1796316246.293,
+          "0"
+        ]
+      }
+    ],
+    "disk_used_percent": [
+      {
+        "metric": {
+          "__name__": "lab6:disk_used_percent",
+          "database": "mongodb",
+          "device": "/dev/vda1",
+          "fstype": "ext4",
+          "instance": "volume-exporter:9100",
+          "job": "volumes",
+          "mountpoint": "/volumes/mongodb/mongo1",
+          "node": "mongo1"
+        },
+        "value": [
+          1796316246.294,
+          "16.07466180979743"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "lab6:disk_used_percent",
+          "database": "mongodb",
+          "device": "/dev/vda1",
+          "fstype": "ext4",
+          "instance": "volume-exporter:9100",
+          "job": "volumes",
+          "mountpoint": "/volumes/mongodb/mongo2",
+          "node": "mongo2"
+        },
+        "value": [
+          1796316246.294,
+          "16.07466180979743"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "lab6:disk_used_percent",
+          "database": "mongodb",
+          "device": "/dev/vda1",
+          "fstype": "ext4",
+          "instance": "volume-exporter:9100",
+          "job": "volumes",
+          "mountpoint": "/volumes/mongodb/mongo3",
+          "node": "mongo3"
+        },
+        "value": [
+          1796316246.294,
+          "16.07466180979743"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "lab6:disk_used_percent",
+          "database": "postgresql",
+          "device": "/dev/vda1",
+          "fstype": "ext4",
+          "instance": "volume-exporter:9100",
+          "job": "volumes",
+          "mountpoint": "/volumes/postgresql/primary",
+          "node": "primary"
+        },
+        "value": [
+          1796316246.294,
+          "16.07466180979743"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "lab6:disk_used_percent",
+          "database": "postgresql",
+          "device": "/dev/vda1",
+          "fstype": "ext4",
+          "instance": "volume-exporter:9100",
+          "job": "volumes",
+          "mountpoint": "/volumes/postgresql/standby",
+          "node": "standby"
+        },
+        "value": [
+          1796316246.294,
+          "16.07466180979743"
+        ]
+      }
+    ]
+  }
+}
